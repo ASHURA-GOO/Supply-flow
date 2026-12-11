@@ -1,0 +1,19 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+bin/
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# Project
+data/
+build/
+SupplyFlow.jar
+
+# OS
+.DS_Store
+Thumbs.db

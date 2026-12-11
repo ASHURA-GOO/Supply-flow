@@ -1,0 +1,67 @@
+==============================================================
+ SupplyFlow - Receiving & Supply Management System
+ سبلاي فلو - نظام إدارة الاستلام والتوريد         (Java 17+)
+==============================================================
+
+[1] REQUIREMENTS / المتطلبات
+  - Java 17 or newer (JRE to run, JDK to rebuild).  Download: https://adoptium.net
+  - No database, no Maven, no internet: everything is inside the project.
+  - Check Java:  open CMD and type   java -version
+
+[2] RUN THE DESKTOP APP + MOBILE SERVER / تشغيل البرنامج
+  Windows : double-click  run.bat
+  Linux/Mac: ./run.sh      (or:  java -jar SupplyFlow.jar)
+  IMPORTANT: run it from the project folder (the "data" folder is created next to the jar).
+
+  Login accounts (demo data is created on first run):
+     admin    / admin123     Administrator   (everything)
+     manager  / manager123   Warehouse manager
+     store    / store123     Storekeeper     (receive / supply)
+     viewer   / viewer123    Viewer          (read-only)
+  Change the language any time with the button at the top (العربية / English).
+
+[3] MOBILE APPLICATION / تطبيق الموبايل
+  The same program starts a mobile web app (works like an app, Arabic + English):
+  1. Keep the program running on the PC. Connect the phone to the SAME Wi-Fi.
+  2. The addresses are printed in the console and shown in "About & Settings"
+     inside the program, for example:   http://192.168.1.5:8080/
+  3. Open the address in Chrome / Safari on the phone and sign in.
+  4. Optional: browser menu -> "Add to Home screen" to install it as an app icon.
+  Notes: if it does not open, allow Java in the Windows Firewall (Private network).
+         Both desktop and phone work on the SAME live data.
+         To run the server only (no window):  run-server-only.bat   or   java -jar SupplyFlow.jar --server
+  Options:  --port 8080   --data data   --lang ar|en   --local-only   --no-web
+
+[4] REBUILD FROM SOURCE (optional) / إعادة البناء
+  Install a JDK 17+, then:  build.bat  (Windows)   or   ./build.sh  (Linux/Mac)
+  Open in IDE: IntelliJ / Eclipse / NetBeans -> open the folder, mark  src/main/java
+  as sources and  src/main/resources  as resources, main class: com.supplyflow.Main
+
+[5] AUTOMATED TEST / الاختبار الآلي
+     java -jar SupplyFlow.jar --selftest
+  Runs 49 checks (login, permissions, receiving, supply, stock rules, reports,
+  persistence, mobile API). Expected last line:  Result: 49 passed, 0 failed
+
+[6] PROJECT CONTENT / محتويات المشروع
+  SupplyFlow.jar              ready to run program
+  src/main/java/com/supplyflow
+      core/     model, business rules (AppService), security, translations (I18n), reports
+      desktop/  Swing screens (login, dashboard, receiving, supply, stock, reports...)
+      web/      embedded HTTP server + JSON API
+  src/main/resources/web      mobile web app (index.html, app.js, style.css)
+  docs/Assignment2_Report.docx   the Assignment 2 document (name, aim, overview, DB diagram, roles, security, architecture)
+  docs/Assignment2_Report.pdf    same document as PDF
+  docs/er_diagram.png            database diagram
+  schema.sql                     SQL version of the database schema
+  data/                          created at first run (database file + backups + exported vouchers)
+
+[7] QUICK DEMO SCRIPT FOR THE DISCUSSION / سيناريو العرض
+  1. Login as admin -> Dashboard (KPIs, chart, low stock).
+  2. Receiving -> New receiving note -> choose supplier + warehouse + items -> Save & post -> Print voucher.
+  3. Supply -> try to supply MORE than available -> error message (negative stock protection).
+  4. Supply a valid quantity -> Stock screen shows the new balance.
+  5. Cancel a note (Cancel note) -> stock is reversed automatically; see Reports > Stock movements.
+  6. Switch language to English/Arabic (RTL layout).
+  7. Open the phone address, sign in as "store", create a note, then press Refresh on the PC: same data.
+  8. Users screen (admin only) + Audit log + Backup (About & Settings).
+  Reset demo data: close the program and delete the "data" folder.
